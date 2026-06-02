@@ -1,5 +1,5 @@
-DECODE
-======
+Export Modules
+===============
 
 This workspace converts APL+Win functions and arrays saved in a SF component file into UTF-8 encoded text files named according to the Dyalog convention: APLF and APLA respectively for functions and arrays.
 
