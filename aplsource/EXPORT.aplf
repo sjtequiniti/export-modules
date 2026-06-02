@@ -1,0 +1,73 @@
+tgtPath EXPORT srcPath;∆;array;cn;cns;ext;file;fileDir;i;ind;modDescription;modDir;modIndex;modName;module;ok;out;name;row;sep;sourcePath;sourceFiles;targetPath;tno;type;xxx
+
+sep←'\' ⍝ Windows
+targetPath←tgtPath,(sep≠1⊃⌽tgtPath)/sep
+sourcePath←srcPath,(sep≠1⊃⌽srcPath)/sep
+
+:if ~↑(xxx sourceFiles)←xLib sourcePath,'*.SF'
+    log'ERROR: cannot find path ',sourcePath
+:elseif 0=⍴sourceFiles
+    log'ERROR: no module files found in ',sourcePath
+:elseif ~↑(∆)←xLib targetPath
+    log'ERROR: cannot find ',targetPath
+:elseif ×⍴2⊃∆
+    log 'ERROR: first remove contents of ',targetPath
+:else
+
+    :for file :in sourceFiles
+
+        log 'Exporting from ',file
+        (sourcePath,file)⎕XFTIE tno←1+⌈/0,⎕XFNUMS
+        cns←⎕FREAD¨tno,¨⍳-/⌽2↑⎕FSIZE tno
+        :if 2≤⊃⍴cns
+        :andif (sourcePath,file)isFileIndex ind←1⊃cns
+        :andif makeDir fileDir←targetPath,(¯3↓file),sep
+        :andif (fileDir,'README.txt')makeFile⊃ind[2;2]
+    
+            ∆←2 0↓ind
+            :for row :in ⎕SPLIT (0=↑¨⍴¨∆[;11])⌿∆ ⍝ active
+                (cn modName modDescription)←3↑row
+                log'Module ',modName
+                module←cn⊃cns
+                :if 1⊃(xxx modIndex)←(file,'/',modName)indexTo module
+                :andif makeDir modDir←fileDir,modName,sep
+                :andif (modDir,'README.txt')makeFile modDescription
+                
+                    :for ∆ :in ⎕SPLIT modIndex
+                        (name type i)←∆
+                        ok←1
+                        :select type
+                        :case 2 ⍝ array
+                            ext←'.apla'
+                            array←i⊃module
+                            :select ⎕DR array
+                            :case 82 ⍝ char
+                                out←exp_txt array
+                            :else
+                                log'ERROR: ',modName,'/',name,' has unknown ⎕DR ',⍕⎕DR array
+                                ok←0
+                            :endselect
+                        :case 3 ⍝ function
+                            ext←'.aplf'
+                            out←i⊃module
+                        :else
+                            log'ERROR: ',modName,'/',name,' has unknown type ',⍕type
+                            ok←0
+                        :endselect
+                        :if ok
+                            xxx←(modDir,name,ext)makeFile out
+                        :endif
+                    :endfor
+                :endif
+            :endfor
+        
+            log'Exported from ',file
+        :else
+            log 'ERROR: failed to export from ',file
+        :endif
+        
+        ⎕FUNTIE tno
+
+    :endfor
+
+:endif

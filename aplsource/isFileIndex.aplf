@@ -1,0 +1,10 @@
+ok←path isFileIndex X;shp
+
+:if ok←807=⎕DR X
+:andif ok←2=⍴shp←⍴X
+    ok←shp^.>1 10
+:endif
+
+:if ~ok
+    log 'ERROR: invalid index to ',path
+:endif

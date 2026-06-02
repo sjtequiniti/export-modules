@@ -1,0 +1,7 @@
+ok←makeDir path
+:try
+    ⎕MKDIR path
+    ok←1
+:catchall
+    ok←0
+:end

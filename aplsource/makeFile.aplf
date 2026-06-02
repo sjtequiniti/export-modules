@@ -1,0 +1,13 @@
+ok←path makeFile str;es;tno
+tno←¯1+⌊/0,⎕XNNUMS
+:try
+    path ⎕XNCREATE tno
+⍝   path ⎕XNERASE tno
+    ('X-AV' 'UTF-8' ⎕UCS str)⎕NAPPEND tno
+    ok←1
+:catchall
+    log'Error: failed to write ',path
+    ok←0
+:end
+
+⎕NUNTIE tno

@@ -1,0 +1,10 @@
+Z←xLib path;files;ok
+:try
+    files←los_m ⎕XLIB path
+    ok←1
+:catchall
+    files←''
+    ok←0
+:end
+
+Z←(ok files)

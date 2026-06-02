@@ -1,0 +1,2 @@
+log str
+⎕←str

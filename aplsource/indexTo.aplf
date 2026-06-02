@@ -1,0 +1,13 @@
+Z←name indexTo module;index;ok
+:if ok←5<⍴module
+:andif ok←'PACKAGE'≡1⊃module
+:andif ok←5 2 1 0 0≡ 2⊃module
+⍝:andif ok←82 323 323≡DR¨module[3 4 5]
+:andif ok←(¯5+↑⍴module)^.=↑¨⍴¨module[3 4 5]
+    index←⍉⎕MIX(los_m 3⊃module)(4⊃module)(5⊃module)
+:else
+    log'ERROR: invalid module ',name
+    index←''
+:endif
+
+Z←(ok index)
