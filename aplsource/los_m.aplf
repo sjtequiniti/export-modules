@@ -1,0 +1,4 @@
+los←los_m matrix;i
+⍝ list of strings from char matrix
+i←+/^\' '=⌽matrix
+los←(-i)↓¨⎕SPLIT matrix

@@ -1,0 +1,32 @@
+ok←path IMPORT module;∆;cnos;index;ind;inds;mod;mods;nam;nams;row;tno;typ;typs
+⍝ Watch Out: no attempt to avoid name conflicts with locals
+tno←1+⌈/0,⎕XFNUMS
+path ⎕XFTIE tno
+
+index←⎕FREAD tno 1
+∆←index[1;]⍳'∆_CompNo' '∆_Name'
+(cnos mods)←⎕SPLIT ⍉1 0↓index[;∆]
+∆←mods⍳⊂module
+:if ∆>⍴cnos ⍝ module not found
+    log'*** Module ',module,' not found'
+    ⎕←⊃mods
+:else
+    mod←⎕FREAD tno,∆⊃cnos
+
+    nams←los_m 3⊃mod
+    (typs inds)←mod[4 5]
+
+    :for row :in ⎕SPLIT⍉⎕MIX nams typs inds
+        (nam typ ind)←row
+        :select typ
+        :case 2
+            ⍎nam,'←ind⊃mod'
+        :case 3
+            ⎕DEF ind⊃mod
+        :else
+            log'ERROR: unknown type ',⍕typ
+        :endselect
+    
+    :endfor
+    
+:endif
