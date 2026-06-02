@@ -32,17 +32,17 @@ File index
 
 The index of a module file is a nested matrix, an index to the file's components, with columns
 
-[1]  Component number (int)
-[2]  Module name (str)
-[3]  Description (str)
-[4]  Code [?] (int)
-[5]  User who created (str)
-[6]  When created (ts)
-[7]  User who modified
-[8]  When modified (ts)	
-[9]  Time modified (secs)
-[10] Version modified (str)
-[11] Deleted (str)
+    [1]  Component number (int)
+    [2]  Module name (str)
+    [3]  Description (str)
+    [4]  Code [?] (int)
+    [5]  User who created (str)
+    [6]  When created (ts)
+    [7]  User who modified
+    [8]  When modified (ts)	
+    [9]  Time modified (secs)
+    [10] Version modified (str)
+    [11] Deleted (str)
 
 
 Module structure
@@ -50,10 +50,10 @@ Module structure
 
 A module is a nested list with items as follows:
 
-[1]  'PACKAGE' (str)
-[2]  5 2 1 0 0 (ints)
-[3]  Object names (char matrix)
-[4]  Object types: (2) array (3) function
-[5]  Item numbers
-[6+] Objects: functions are represented as strings
+    [1]  'PACKAGE' (str)
+    [2]  5 2 1 0 0 (ints)
+    [3]  Object names (char matrix)
+    [4]  Object types: (2) array (3) function
+    [5]  Item numbers
+    [6+] Objects: functions are represented as strings
 
